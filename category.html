@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Shop — Maxcare Pharmacy. Big Smiles, Delivered.</title>
+<meta name="description" content="Shop authentic medicines, vitamins, skincare, baby care and health devices at Maxcare. Filter by department, sort by price and add to cart. Fast delivery across Lagos & Abuja." />
+<link rel="stylesheet" href="assets/styles.css?v=4" />
+</head>
+<body>
+<div class="page">
+  <div data-nav></div>
+
+  <main class="wrap">
+
+    <!-- HERO / HEADING BAND -->
+    <section class="sec--tight">
+      <nav class="reveal" id="crumb" style="font-size:13px;font-weight:600;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <a href="index.html" style="color:var(--muted)">Home</a><span>/</span>
+        <a href="category.html" style="color:var(--muted)">Shop</a><span>/</span>
+        <span id="crumbNow" style="color:var(--ink)">All products</span>
+      </nav>
+      <div class="reveal" style="margin-top:16px;max-width:60ch">
+        <span class="eyebrow" id="eyebrow"><span class="d"></span> Shop</span>
+        <h2 class="h2" id="title" style="margin-top:12px">All products</h2>
+        <p class="lead muted" id="blurb" style="margin-top:12px">Authentic medicines, everyday vitamins, skincare and baby care — pharmacist-verified and delivered to your door in hours.</p>
+      </div>
+    </section>
+
+    <!-- PROMO BENTO -->
+    <section class="sec--tight">
+      <div class="bento reveal">
+        <div class="cell cell--lime c4">
+          <div class="top"><span class="num">₦0</span><span class="arrowbtn on-color">↗</span></div>
+          <h3>Free delivery over ₦10,000</h3><p>Same-day across Lagos &amp; Abuja. Order before 4pm.</p>
+        </div>
+        <a class="cell cell--photo c8" id="promoBanner" href="category.html?deal=1">
+          <img src="https://images.pexels.com/photos/8657297/pexels-photo-8657297.jpeg?auto=compress&cs=tinysrgb&w=1100&h=600&fit=crop" alt="Maxcare shop" />
+          <div class="top"><span class="tag tag--glass" id="promoTag">This week</span><span class="arrowbtn on-color">↗</span></div>
+          <h3 id="promoTitle" style="font-size:clamp(22px,2.6vw,32px)">Save on the essentials your home needs</h3>
+          <p id="promoSub">Weekly deals on vitamins, pain relief, skincare and baby care.</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- SHOP LAYOUT: sidebar + grid -->
+    <section class="sec--tight">
+      <div style="display:flex;flex-wrap:wrap;gap:clamp(22px,3vw,40px);align-items:flex-start">
+
+        <!-- SIDEBAR -->
+        <aside class="reveal" id="side" style="flex:1 1 210px;max-width:270px;position:sticky;top:88px"></aside>
+
+        <!-- MAIN -->
+        <div class="reveal" style="flex:999 1 560px;min-width:0">
+          <div class="head" style="margin-bottom:22px;align-items:center">
+            <div>
+              <div class="h3" id="count">All products</div>
+              <span class="muted" id="countSub" style="font-size:13.5px"></span>
+            </div>
+            <label style="display:inline-flex;align-items:center;gap:9px;font-size:13.5px;font-weight:600;color:var(--muted)">Sort
+              <select id="sort" style="border:1.5px solid var(--line);border-radius:999px;padding:11px 18px;font-family:inherit;font-size:14px;font-weight:600;color:var(--ink);background:#fff">
+                <option value="featured">Featured</option>
+                <option value="low">Price: low to high</option>
+                <option value="high">Price: high to low</option>
+                <option value="rated">Top rated</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="pgrid" id="grid"></div>
+
+          <div id="empty" style="display:none;padding:60px 24px;text-align:center">
+            <h3 style="margin-bottom:8px">Nothing here yet</h3>
+            <p class="muted" style="margin-bottom:20px">We couldn't find products for this filter. Try another department.</p>
+            <a class="btn btn--dark" href="category.html">Browse all products <span class="a">↗</span></a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <div data-foot></div>
+</div>
+
+<script src="assets/data.js?v=4"></script>
+<script src="assets/app.js?v=4"></script>
+<script>
+(function () {
+  var cat = Maxcare.qs('cat'), deal = Maxcare.qs('deal'), q = Maxcare.qs('q');
+  var base, eyebrow, title, blurb, crumb;
+
+  if (deal) {
+    base = Maxcare.deals();
+    eyebrow = 'This week'; title = 'Deals & offers';
+    blurb = 'Real savings on the essentials your family reaches for — while stocks last.';
+    crumb = 'Deals';
+  } else if (q) {
+    base = Maxcare.search(q);
+    eyebrow = 'Search'; title = 'Results for “' + q + '”';
+    blurb = 'Showing everything that matches your search across the Maxcare store.';
+    crumb = 'Search';
+  } else if (cat) {
+    var c = Maxcare.cat(cat);
+    base = Maxcare.inCat(cat);
+    eyebrow = 'Department'; title = c ? c.name : 'Shop';
+    blurb = c ? (c.blurb + ' — authentic products, pharmacist-verified and delivered fast.') : 'Browse the Maxcare range.';
+    crumb = c ? c.name : 'Shop';
+    // theme the promo banner to the active category
+    var pc = c && c.pic ? c.pic.replace('w=520&h=360', 'w=1100&h=600') : null;
+    if (pc) document.getElementById('promoBanner').querySelector('img').src = pc;
+    if (c) {
+      document.getElementById('promoTag').textContent = c.name;
+      document.getElementById('promoTitle').textContent = c.blurb;
+      document.getElementById('promoSub').textContent = 'Shop the full ' + c.name.toLowerCase() + ' range at Maxcare.';
+      document.getElementById('promoBanner').setAttribute('href', 'category.html?cat=' + c.slug);
+    }
+  } else {
+    base = Maxcare.PRODUCTS.slice();
+    eyebrow = 'Shop'; title = 'All products';
+    blurb = 'Authentic medicines, everyday vitamins, skincare and baby care — pharmacist-verified and delivered to your door in hours.';
+    crumb = 'All products';
+  }
+
+  document.getElementById('eyebrow').innerHTML = '<span class="d"></span> ' + eyebrow;
+  document.getElementById('title').textContent = title;
+  document.getElementById('blurb').textContent = blurb;
+  document.getElementById('crumbNow').textContent = crumb;
+  document.title = title + ' — Maxcare Pharmacy';
+
+  /* ---- sidebar (departments + brands) ---- */
+  function pill(label, href, active) {
+    return '<a class="tag ' + (active ? 'tag--ink' : '') + '" href="' + href + '" style="width:100%;justify-content:space-between;padding:10px 15px;font-size:13.5px">' + label + '<span aria-hidden="true" style="opacity:.5">›</span></a>';
+  }
+  var links = '';
+  links += pill('All products', 'category.html', !cat && !deal && !q);
+  links += pill('Deals &amp; offers', 'category.html?deal=1', !!deal);
+  Maxcare.CATEGORIES.forEach(function (c) { links += pill(c.name, 'category.html?cat=' + c.slug, cat === c.slug); });
+
+  var brands = Maxcare.BRANDS.slice(0, 10).map(function (b) {
+    return '<a class="tag" href="category.html?q=' + encodeURIComponent(b) + '" style="font-size:12.5px">' + b + '</a>';
+  }).join('');
+
+  document.getElementById('side').innerHTML =
+    '<span class="eyebrow" style="margin-bottom:14px"><span class="d"></span> Departments</span>' +
+    '<div style="display:flex;flex-direction:column;gap:8px;align-items:stretch">' + links + '</div>' +
+    '<div class="cell cell--soft" style="min-height:auto;padding:18px;margin-top:20px;border-radius:var(--r)">' +
+      '<b style="font-size:14px">Free delivery over ₦10,000</b>' +
+      '<p style="margin-top:6px;font-size:13px" class="muted">Same-day in Lagos &amp; Abuja. Pay by card, transfer or on delivery.</p>' +
+    '</div>' +
+    '<span class="eyebrow" style="margin:24px 0 12px"><span class="d"></span> Shop by brand</span>' +
+    '<div style="display:flex;flex-wrap:wrap;gap:7px">' + brands + '</div>';
+
+  /* ---- sort + render ---- */
+  var grid = document.getElementById('grid'), empty = document.getElementById('empty');
+  var countEl = document.getElementById('count'), countSub = document.getElementById('countSub');
+  var rank = { 'Bestseller': 0, 'Top rated': 1, 'New': 2, 'Deal': 3 };
+
+  function sortList(list, mode) {
+    var a = list.slice();
+    if (mode === 'low') a.sort(function (x, y) { return x.price - y.price; });
+    else if (mode === 'high') a.sort(function (x, y) { return y.price - x.price; });
+    else if (mode === 'rated') a.sort(function (x, y) { return y.rating - x.rating; });
+    else a.sort(function (x, y) { return (rank[x.badge] == null ? 9 : rank[x.badge]) - (rank[y.badge] == null ? 9 : rank[y.badge]) || y.rating - x.rating; });
+    return a;
+  }
+
+  function render() {
+    var list = sortList(base, document.getElementById('sort').value);
+    countEl.textContent = list.length + ' product' + (list.length === 1 ? '' : 's');
+    countSub.textContent = q ? 'matching “' + q + '”' : 'in ' + title;
+    if (list.length) { Maxcare.renderProducts('#grid', list); grid.style.display = ''; empty.style.display = 'none'; }
+    else { grid.style.display = 'none'; empty.style.display = ''; }
+  }
+
+  document.getElementById('sort').addEventListener('change', render);
+  render();
+})();
+</script>
+</body>
+</html>

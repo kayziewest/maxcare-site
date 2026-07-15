@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>My account — Maxcare Pharmacy</title>
+<meta name="description" content="Your Maxcare account — orders, prescriptions, rewards, addresses and payment. Big Smiles Always." />
+<link rel="stylesheet" href="assets/styles.css?v=4" />
+</head>
+<body>
+<div class="page">
+  <div data-nav></div>
+
+  <main class="wrap">
+
+    <!-- greeting -->
+    <section class="sec--tight">
+      <div class="head reveal" style="margin-bottom:0">
+        <div>
+          <span class="eyebrow"><span class="d"></span> My account</span>
+          <h1 class="h1" style="margin-top:12px">Hi, Amara 👋</h1>
+          <p class="lead" style="margin-top:8px">Welcome back to Maxcare — here's everything in one place.</p>
+        </div>
+        <a class="btn btn--light btn--sm" href="index.html">Continue shopping <span class="a">↗</span></a>
+      </div>
+    </section>
+
+    <!-- dashboard -->
+    <section class="sec--tight">
+      <div class="bento reveal">
+
+        <!-- SIDEBAR -->
+        <aside class="c4" style="align-self:start">
+          <div style="background:#fff;border:1.5px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--sh);padding:16px">
+            <div style="display:flex;align-items:center;gap:12px;padding:8px 8px 16px">
+              <span style="width:46px;height:46px;border-radius:50%;background:var(--lime);color:var(--lime-d);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;flex:none">AO</span>
+              <div style="min-width:0">
+                <b style="display:block;font-size:15px">Amara Okafor</b>
+                <span class="muted" style="font-size:12.5px">amara.o@email.com</span>
+              </div>
+            </div>
+            <nav id="acctNav" style="display:flex;flex-direction:column;gap:4px">
+              <button class="acctlink" data-panel="overview">Overview</button>
+              <button class="acctlink" data-panel="orders">Orders</button>
+              <button class="acctlink" data-panel="prescriptions">Prescriptions</button>
+              <button class="acctlink" data-panel="rewards">Rewards</button>
+              <button class="acctlink" data-panel="addresses">Addresses</button>
+              <button class="acctlink" data-panel="payment">Payment</button>
+              <button class="acctlink" data-panel="settings">Settings</button>
+            </nav>
+            <div style="border-top:1px solid var(--line);margin-top:12px;padding-top:12px">
+              <a class="acctlink" href="login.html" style="color:var(--red)">Sign out</a>
+            </div>
+          </div>
+        </aside>
+
+        <!-- PANELS -->
+        <div class="c8">
+
+          <!-- OVERVIEW -->
+          <div class="acctpanel" data-panel="overview">
+            <div class="bento" style="gap:16px">
+              <div class="cell cell--lime c6" style="min-height:150px">
+                <div class="top"><span class="tag tag--glass" style="color:var(--lime-d);background:rgba(255,255,255,.5);border-color:transparent">Maxcare Rewards</span></div>
+                <span class="num" style="font-size:clamp(34px,4vw,50px)">1,240</span>
+                <p style="opacity:.85">Points — worth about ₦1,240 off</p>
+              </div>
+              <div class="cell cell--lav c6" style="min-height:150px">
+                <div class="top"><span class="tag tag--glass" style="color:var(--lav-d);background:rgba(255,255,255,.5);border-color:transparent">In progress</span></div>
+                <span class="num" style="font-size:clamp(34px,4vw,50px)">2</span>
+                <p style="opacity:.85">Active orders on the way</p>
+              </div>
+              <div class="cell cell--soft c4" style="min-height:130px"><span class="num" style="font-size:34px">8</span><p>Saved items</p></div>
+              <div class="cell cell--soft c4" style="min-height:130px"><span class="num" style="font-size:34px">₦5,000</span><p>Wallet balance</p></div>
+              <div class="cell cell--soft c4" style="min-height:130px"><span class="num" style="font-size:34px">12</span><p>Orders all-time</p></div>
+              <a class="cell cell--ink c12" href="index.html" style="min-height:auto;padding:26px">
+                <div class="top"><span class="tag tag--glass">Big Smiles Always</span><span class="arrowbtn on-color">↗</span></div>
+                <h3 style="margin-top:34px">Continue shopping</h3>
+                <p>Restock your essentials — free delivery in Lagos & Abuja before 4pm.</p>
+              </a>
+            </div>
+            <div style="margin-top:16px;background:#fff;border:1.5px solid var(--line);border-radius:var(--r-lg);padding:22px">
+              <div class="head" style="margin-bottom:16px"><div><h3 style="font-size:18px">Recent order</h3></div><button class="btn btn--ghost btn--sm" onclick="showPanel('orders')">View all orders <span class="a">↗</span></button></div>
+              <div id="recentOrder"></div>
+            </div>
+          </div>
+
+          <!-- ORDERS -->
+          <div class="acctpanel" data-panel="orders" style="display:none">
+            <div style="background:#fff;border:1.5px solid var(--line);border-radius:var(--r-lg);padding:22px">
+              <h3 style="font-size:20px">Your orders</h3>
+              <p class="muted" style="font-size:14px;margin-top:4px">Reorder favourites or track what's on the way.</p>
+              <div id="ordersList" style="margin-top:18px;display:flex;flex-direction:column;gap:14px"></div>
+            </div>
+          </div>
+
+          <!-- PRESCRIPTIONS -->
+          <div class="acctpanel" data-panel="prescriptions" style="display:none">
+            <div class="bento" style="gap:16px">
+              <div class="cell cell--mint c12" style="min-height:auto;padding:26px">
+                <h3>Upload a prescription</h3>
+                <p style="max-width:52ch">Snap or upload your doctor's prescription and our pharmacist will verify it, prepare your medicines and message you when it's ready. Fast, private and pharmacist-checked.</p>
+              </div>
+              <div class="c12">
+                <div style="background:#fff;border:1.5px dashed var(--line);border-radius:var(--r-lg);padding:clamp(28px,4vw,44px);text-align:center">
+                  <div style="width:56px;height:56px;border-radius:50%;background:var(--soft);display:flex;align-items:center;justify-content:center;margin:0 auto 14px;color:var(--blue)">
+                    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M8 8l4-4 4 4M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+                  </div>
+                  <b style="font-size:16px">Drag & drop or tap to upload</b>
+                  <p class="muted" style="font-size:13.5px;margin-top:6px">JPG, PNG or PDF · up to 10MB · kept private</p>
+                  <button class="btn btn--dark btn--sm" style="margin-top:16px" onclick="return false">Choose file <span class="a">↗</span></button>
+                </div>
+              </div>
+              <div class="c12">
+                <h3 style="font-size:18px;margin-bottom:12px">Saved prescriptions</h3>
+                <div style="display:flex;flex-direction:column;gap:12px" id="rxList"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- REWARDS -->
+          <div class="acctpanel" data-panel="rewards" style="display:none">
+            <div class="cell cell--lime c12" style="min-height:auto;padding:clamp(26px,3.5vw,40px)">
+              <span class="eyebrow"><span class="d"></span> Maxcare Rewards</span>
+              <h2 class="h2" style="margin-top:12px">You have <span class="num" style="font-size:inherit">1,240</span> points</h2>
+              <p style="opacity:.85;max-width:46ch;margin-top:8px">260 points to go until your next <b>₦1,500 reward</b>. Keep those smiles coming.</p>
+              <div style="margin-top:18px;max-width:520px">
+                <div style="height:14px;border-radius:999px;background:rgba(35,58,5,.15);overflow:hidden">
+                  <div style="height:100%;width:82%;border-radius:999px;background:var(--lime-d)"></div>
+                </div>
+                <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;margin-top:8px;opacity:.8"><span>1,240 pts</span><span>1,500 pts</span></div>
+              </div>
+            </div>
+            <div style="margin-top:16px">
+              <h3 style="font-size:18px;margin-bottom:12px">How to earn</h3>
+              <div class="bento">
+                <div class="cell cell--soft c4"><div class="top"><span class="num" style="font-size:34px">₦1</span></div><h3 style="font-size:18px">Every naira counts</h3><p>Earn 1 point for every ₦100 you spend.</p></div>
+                <div class="cell cell--soft c4"><div class="top"><span class="num" style="font-size:34px">2×</span></div><h3 style="font-size:18px">Double-point days</h3><p>Twice the points on vitamins every weekend.</p></div>
+                <div class="cell cell--soft c4"><div class="top"><span class="num" style="font-size:34px">🎁</span></div><h3 style="font-size:18px">Refer a friend</h3><p>500 points when a friend places their first order.</p></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ADDRESSES -->
+          <div class="acctpanel" data-panel="addresses" style="display:none">
+            <div style="background:#fff;border:1.5px solid var(--line);border-radius:var(--r-lg);padding:22px">
+              <div class="head" style="margin-bottom:18px"><div><h3 style="font-size:20px">Delivery addresses</h3></div><button class="btn btn--dark btn--sm" onclick="return false">Add address <span class="a">↗</span></button></div>
+              <div class="bento">
+                <div class="cell cell--soft c6" style="min-height:auto;padding:22px">
+                  <div class="top" style="position:static;padding:0;margin-bottom:10px"><span class="tag tag--lime">Default · Home</span></div>
+                  <b style="font-size:15px">Amara Okafor</b>
+                  <p style="margin-top:4px">14 Admiralty Way, Lekki Phase 1,<br>Lagos · +234 913 936 9370</p>
+                  <div style="display:flex;gap:8px;margin-top:14px"><button class="btn btn--light btn--sm" onclick="return false">Edit</button><button class="btn btn--ghost btn--sm" onclick="return false">Remove</button></div>
+                </div>
+                <div class="cell cell--soft c6" style="min-height:auto;padding:22px">
+                  <div class="top" style="position:static;padding:0;margin-bottom:10px"><span class="tag">Work</span></div>
+                  <b style="font-size:15px">Amara Okafor</b>
+                  <p style="margin-top:4px">Plot 501 Gaduwa District,<br>Abuja · +234 800 112 3344</p>
+                  <div style="display:flex;gap:8px;margin-top:14px"><button class="btn btn--light btn--sm" onclick="return false">Edit</button><button class="btn btn--ghost btn--sm" onclick="return false">Remove</button></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PAYMENT -->
+          <div class="acctpanel" data-panel="payment" style="display:none">
+            <div style="background:#fff;border:1.5px solid var(--line);border-radius:var(--r-lg);padding:22px">
+              <div class="head" style="margin-bottom:18px"><div><h3 style="font-size:20px">Payment methods</h3></div><button class="btn btn--dark btn--sm" onclick="return false">Add card <span class="a">↗</span></button></div>
+              <div class="bento">
+                <div class="cell cell--ink c6" style="min-height:170px;padding:24px">
+                  <div class="top"><span class="tag tag--glass">Default</span><b style="font-weight:800;letter-spacing:.04em">VISA</b></div>
+                  <b style="font-size:19px;letter-spacing:.14em;margin-top:auto">•••• •••• •••• 4821</b>
+                  <p style="opacity:.8">Amara Okafor · Expires 09/28</p>
+                </div>
+                <div class="cell cell--soft c6" style="min-height:170px;padding:24px">
+                  <div class="top" style="position:static;padding:0;margin-bottom:auto"><span class="tag">Bank transfer</span></div>
+                  <b style="font-size:15px">Pay on delivery</b>
+                  <p>Card, transfer or cash when your order arrives.</p>
+                  <div style="margin-top:12px"><button class="btn btn--light btn--sm" onclick="return false">Manage</button></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SETTINGS -->
+          <div class="acctpanel" data-panel="settings" style="display:none">
+            <div style="background:#fff;border:1.5px solid var(--line);border-radius:var(--r-lg);padding:22px">
+              <h3 style="font-size:20px">Profile & settings</h3>
+              <p class="muted" style="font-size:14px;margin-top:4px">Keep your details up to date for smooth deliveries.</p>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px">
+                <label style="display:block"><span style="font-size:13px;font-weight:600;color:var(--ink2)">Full name</span><input value="Amara Okafor" style="width:100%;border:1.5px solid var(--line);border-radius:999px;padding:13px 18px;font-family:inherit;font-size:14px;margin-top:6px;background:#fff" /></label>
+                <label style="display:block"><span style="font-size:13px;font-weight:600;color:var(--ink2)">Phone</span><input value="+234 913 936 9370" style="width:100%;border:1.5px solid var(--line);border-radius:999px;padding:13px 18px;font-family:inherit;font-size:14px;margin-top:6px;background:#fff" /></label>
+                <label style="display:block"><span style="font-size:13px;font-weight:600;color:var(--ink2)">Email</span><input value="amara.o@email.com" style="width:100%;border:1.5px solid var(--line);border-radius:999px;padding:13px 18px;font-family:inherit;font-size:14px;margin-top:6px;background:#fff" /></label>
+                <label style="display:block"><span style="font-size:13px;font-weight:600;color:var(--ink2)">City</span><input value="Lagos" style="width:100%;border:1.5px solid var(--line);border-radius:999px;padding:13px 18px;font-family:inherit;font-size:14px;margin-top:6px;background:#fff" /></label>
+              </div>
+              <label style="display:flex;align-items:center;gap:9px;font-size:13.5px;color:var(--ink2);margin-top:16px;cursor:pointer"><input type="checkbox" checked style="width:16px;height:16px;accent-color:var(--blue)" /> Email me deals, health tips and Rewards updates</label>
+              <label style="display:flex;align-items:center;gap:9px;font-size:13.5px;color:var(--ink2);margin-top:10px;cursor:pointer"><input type="checkbox" checked style="width:16px;height:16px;accent-color:var(--blue)" /> Send order updates by SMS & WhatsApp</label>
+              <div style="display:flex;gap:10px;margin-top:22px"><button class="btn btn--dark" onclick="return false">Save changes <span class="a">↗</span></button><button class="btn btn--ghost" onclick="return false">Cancel</button></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div data-foot></div>
+</div>
+
+<script src="assets/data.js?v=4"></script>
+<script src="assets/app.js?v=4"></script>
+<script>
+  /* ---- pill nav styling (uses tokens only) ---- */
+  (function(){
+    var css = document.createElement('style');
+    css.textContent =
+      '.acctlink{display:block;width:100%;text-align:left;border:0;background:transparent;font-family:inherit;font-weight:600;font-size:14.5px;color:var(--ink2);padding:11px 15px;border-radius:999px;cursor:pointer;transition:background .15s,color .15s}'+
+      '.acctlink:hover{background:var(--soft);color:var(--ink)}'+
+      '.acctlink.on{background:var(--ink);color:#fff}'+
+      '@media(max-width:1000px){#acctNav{flex-direction:row!important;flex-wrap:wrap}#acctNav .acctlink{width:auto}}';
+    document.head.appendChild(css);
+  })();
+
+  /* ---- demo order history (built on real Maxcare products) ---- */
+  var ORDERS = [
+    { id:'MX-24817', date:'8 Jul 2026',  status:'Delivered',  items:['moisturiser','vit-c-1000','sunscreen'] },
+    { id:'MX-24790', date:'2 Jul 2026',  status:'On the way',  items:['paracetamol','throat-loz'] },
+    { id:'MX-24765', date:'26 Jun 2026', status:'Delivered',   items:['baby-lotion','baby-wipes','nappies'] },
+    { id:'MX-24702', date:'14 Jun 2026', status:'Processing',  items:['bp-monitor'] }
+  ];
+  var STATUS_CLASS = { 'Delivered':'tag--lime', 'On the way':'tag--ink', 'Processing':'' };
+
+  function orderTotal(o){ return o.items.reduce(function(s,id){ var p = Maxcare.byId(id); return s + (p ? p.price : 0); }, 0) + 1500; }
+
+  function orderHTML(o){
+    var thumbs = o.items.map(function(id){
+      var p = Maxcare.byId(id); if(!p) return '';
+      return '<img src="'+(p.img||'')+'" alt="'+p.name+'" title="'+p.name+'" style="width:52px;height:52px;border-radius:12px;object-fit:cover;background:var(--soft);border:1px solid var(--line)">';
+    }).join('');
+    var names = o.items.map(function(id){ var p = Maxcare.byId(id); return p ? p.name.split(',')[0] : ''; }).filter(Boolean).join(' · ');
+    var procStyle = o.status === 'Processing' ? ' style="background:var(--yellow);color:var(--yellow-d);border-color:transparent"' : '';
+    return '<div style="border:1.5px solid var(--line);border-radius:var(--r);padding:16px;display:flex;gap:16px;align-items:center;flex-wrap:wrap">'+
+      '<div style="display:flex;gap:8px;flex:none">'+thumbs+'</div>'+
+      '<div style="flex:1;min-width:180px">'+
+        '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><b style="font-size:14.5px">'+o.id+'</b><span class="tag '+STATUS_CLASS[o.status]+'"'+procStyle+'>'+o.status+'</span></div>'+
+        '<p class="muted" style="font-size:13px;margin-top:4px">'+o.date+' · '+o.items.length+' item'+(o.items.length>1?'s':'')+'</p>'+
+        '<p style="font-size:13px;margin-top:3px;color:var(--ink2)">'+names+'</p>'+
+      '</div>'+
+      '<div style="text-align:right;display:flex;flex-direction:column;gap:8px;align-items:flex-end">'+
+        '<b style="font-size:17px">'+Maxcare.money(orderTotal(o))+'</b>'+
+        '<div style="display:flex;gap:8px;align-items:center">'+
+          '<button class="btn btn--light btn--sm" onclick="reorder(\''+o.id+'\')">Reorder</button>'+
+          '<a href="#" onclick="return trackOrder(\''+o.id+'\')" style="font-size:13.5px;font-weight:700;color:var(--blue)">Track ↗</a>'+
+        '</div>'+
+      '</div>'+
+    '</div>';
+  }
+
+  window.reorder = function(oid){
+    var o = ORDERS.find(function(x){ return x.id === oid; });
+    if(o){ o.items.forEach(function(id){ Maxcare.cart.add(id); }); }
+  };
+  window.trackOrder = function(oid){ alert('Tracking ' + oid + ' — live status coming soon in this prototype.'); return false; };
+
+  document.getElementById('ordersList').innerHTML = ORDERS.map(orderHTML).join('');
+  document.getElementById('recentOrder').innerHTML = orderHTML(ORDERS[0]);
+
+  /* ---- saved prescriptions ---- */
+  var RX = [
+    { name:'Amlodipine 5mg — Dr. Bello', sub:'Uploaded 3 Jul 2026 · Verified', tag:'Ready to refill', cls:'tag--lime' },
+    { name:'Ventolin Inhaler — Dr. Adeyemi', sub:'Uploaded 20 Jun 2026 · In review', tag:'Pharmacist checking', cls:'' }
+  ];
+  document.getElementById('rxList').innerHTML = RX.map(function(r){
+    return '<div style="background:#fff;border:1.5px solid var(--line);border-radius:var(--r);padding:16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap">'+
+      '<span style="width:44px;height:44px;border-radius:12px;background:var(--soft);color:var(--blue);display:flex;align-items:center;justify-content:center;flex:none"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/></svg></span>'+
+      '<div style="flex:1;min-width:160px"><b style="font-size:14.5px">'+r.name+'</b><p class="muted" style="font-size:12.5px;margin-top:2px">'+r.sub+'</p></div>'+
+      '<span class="tag '+r.cls+'">'+r.tag+'</span>'+
+      '<button class="btn btn--light btn--sm" onclick="return false">Refill</button>'+
+    '</div>';
+  }).join('');
+
+  /* ---- panel switching ---- */
+  var links = document.querySelectorAll('.acctlink[data-panel]');
+  var panels = document.querySelectorAll('.acctpanel');
+  window.showPanel = function(name){
+    panels.forEach(function(p){ p.style.display = p.getAttribute('data-panel') === name ? 'block' : 'none'; });
+    links.forEach(function(l){ l.classList.toggle('on', l.getAttribute('data-panel') === name); });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+  links.forEach(function(l){ l.addEventListener('click', function(){ showPanel(l.getAttribute('data-panel')); }); });
+  showPanel('overview');
+</script>
+</body>
+</html>

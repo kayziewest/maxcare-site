@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Maxcare Admin — Operations Dashboard (internal)</title>
+<meta name="description" content="Maxcare internal operations dashboard — orders, products, inventory, customers, wholesale applications and reports." />
+<link rel="stylesheet" href="assets/styles.css?v=4" />
+<style>
+  /* admin-only helpers — token-based, scoped to the internal dashboard */
+  .adm-layout{display:grid;grid-template-columns:230px 1fr;gap:22px;align-items:start}
+  .adm-side{position:sticky;top:90px;display:flex;flex-direction:column;gap:6px;padding:16px}
+  .adm-nav{display:flex;align-items:center;gap:11px;padding:12px 15px;border-radius:var(--pill);font-weight:600;font-size:14.5px;color:var(--ink2);background:transparent;border:0;text-align:left;width:100%;transition:background .15s,color .15s}
+  .adm-nav:hover{background:#fff;color:var(--ink)}
+  .adm-nav.on{background:var(--ink);color:#fff}
+  .adm-nav .dot{width:8px;height:8px;border-radius:50%;background:var(--red);flex:none}
+  .adm-panel{display:none}
+  .adm-panel.on{display:block}
+  .adm-table{width:100%;border-collapse:collapse;font-size:13.5px}
+  .adm-table th{text-align:left;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:0 14px 12px;border-bottom:1.5px solid var(--line)}
+  .adm-table td{padding:14px 14px;border-bottom:1px solid var(--line);vertical-align:middle}
+  .adm-table tr:last-child td{border-bottom:0}
+  .adm-table tbody tr:hover{background:var(--soft)}
+  .adm-thumb{width:42px;height:42px;border-radius:11px;object-fit:cover;background:var(--soft)}
+  .adm-cell{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:22px;overflow:hidden}
+  .pill{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;padding:5px 11px;border-radius:var(--pill);white-space:nowrap}
+  .adm-bars{display:flex;align-items:flex-end;gap:12px;height:170px;padding-top:10px}
+  .adm-bars .bar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:8px;height:100%}
+  .adm-bars .fill{width:100%;border-radius:10px 10px 4px 4px;background:var(--blue);transition:height .8s var(--ease)}
+  .adm-bars .bl{font-size:11.5px;font-weight:600;color:var(--muted)}
+  .adm-input{border:1.5px solid var(--line);border-radius:999px;padding:12px 18px;font-family:inherit;font-size:14px;background:#fff}
+  .adm-search{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:20px}
+  @media(max-width:1000px){.adm-layout{grid-template-columns:1fr}.adm-side{position:static;flex-direction:row;flex-wrap:wrap;top:0}.adm-nav{width:auto}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div data-nav></div>
+
+  <main class="wrap">
+
+    <!-- HEADER -->
+    <section class="sec--tight">
+      <div class="head reveal" style="margin-bottom:20px">
+        <div>
+          <span class="eyebrow"><span class="d"></span> Maxcare · Internal ops</span>
+          <h2 class="h2" style="margin-top:12px" id="admTitle">Dashboard</h2>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center">
+          <span class="tag tag--lime">🟢 Systems healthy</span>
+          <span class="tag">Fri · 14 Jul 2026</span>
+        </div>
+      </div>
+
+      <div class="adm-layout reveal">
+
+        <!-- SIDEBAR -->
+        <aside class="cell cell--soft adm-side" style="min-height:auto">
+          <button class="adm-nav on" data-panel="dashboard"><span class="dot"></span> Dashboard</button>
+          <button class="adm-nav" data-panel="orders"><span class="dot" style="background:var(--blue)"></span> Orders</button>
+          <button class="adm-nav" data-panel="products"><span class="dot" style="background:var(--mint-d)"></span> Products</button>
+          <button class="adm-nav" data-panel="inventory"><span class="dot" style="background:var(--yellow-d)"></span> Inventory</button>
+          <button class="adm-nav" data-panel="customers"><span class="dot" style="background:var(--lav-d)"></span> Customers</button>
+          <button class="adm-nav" data-panel="wholesale"><span class="dot" style="background:var(--peach-d)"></span> Wholesale</button>
+          <button class="adm-nav" data-panel="reports"><span class="dot" style="background:var(--sky-d)"></span> Reports</button>
+          <div style="border-top:1px solid var(--line);margin:10px 4px 6px"></div>
+          <a class="adm-nav" href="index.html"><span class="dot" style="background:var(--muted)"></span> View storefront</a>
+        </aside>
+
+        <!-- PANELS -->
+        <div>
+
+          <!-- DASHBOARD -->
+          <section class="adm-panel on" id="p-dashboard">
+            <div class="bento" style="margin-bottom:22px">
+              <div class="cell cell--lime c3"><div class="top"><span class="tag tag--ink">Today</span></div><div class="num" style="margin-top:34px" id="kpiRev">₦0</div><h3 style="font-size:16px;margin-top:6px">Revenue today</h3></div>
+              <div class="cell cell--lav c3"><div class="top"><span class="tag tag--ink">Today</span></div><div class="num" style="margin-top:34px">146</div><h3 style="font-size:16px;margin-top:6px">Orders today</h3></div>
+              <div class="cell cell--soft c3"><div class="top"><span class="tag" style="background:var(--red);color:#fff">Alert</span></div><div class="num" style="margin-top:34px;color:var(--red)" id="kpiLow">0</div><h3 style="font-size:16px;margin-top:6px">Low-stock SKUs</h3></div>
+              <div class="cell cell--ink c3"><div class="top"><span class="tag tag--lime">Today</span></div><div class="num" style="margin-top:34px">38</div><h3 style="font-size:16px;margin-top:6px;color:#fff">New customers</h3></div>
+            </div>
+
+            <div class="bento">
+              <div class="c8">
+                <div class="adm-cell">
+                  <div class="head" style="margin-bottom:6px"><div><span class="eyebrow"><span class="d"></span> This week</span><h3 style="margin-top:8px">Sales · Mon–Sun</h3></div><span class="tag tag--lime">+12% vs last week</span></div>
+                  <div class="adm-bars" id="salesBars"></div>
+                </div>
+                <div class="adm-cell" style="margin-top:16px">
+                  <div class="head" style="margin-bottom:16px"><div><span class="eyebrow"><span class="d"></span> Live</span><h3 style="margin-top:8px">Recent orders</h3></div><button class="btn btn--light btn--sm" data-goto="orders">View all <span class="a">↗</span></button></div>
+                  <div style="overflow-x:auto"><table class="adm-table" id="recentOrders"></table></div>
+                </div>
+              </div>
+              <div class="c4">
+                <div class="adm-cell" style="background:var(--soft)">
+                  <div class="head" style="margin-bottom:16px"><div><span class="eyebrow"><span class="d"></span> Reorder</span><h3 style="margin-top:8px">Low stock</h3></div></div>
+                  <div id="lowStock" style="display:flex;flex-direction:column;gap:12px"></div>
+                  <button class="btn btn--dark btn--sm" data-goto="inventory" style="margin-top:16px;width:100%;justify-content:center">Open inventory <span class="a">↗</span></button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- PRODUCTS -->
+          <section class="adm-panel" id="p-products">
+            <div class="adm-cell">
+              <div class="adm-search">
+                <input class="adm-input" id="prodSearch" placeholder="Search products…" style="flex:1;min-width:200px" />
+                <select class="adm-input" id="prodCat"></select>
+                <button class="btn btn--dark btn--sm" id="addProdBtn">Add product <span class="a">↗</span></button>
+              </div>
+              <div id="addProdForm" style="display:none;background:var(--soft);border-radius:var(--r);padding:20px;margin-bottom:20px">
+                <h3 style="font-size:17px;margin-bottom:14px">New product</h3>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+                  <input class="adm-input" placeholder="Product name" style="grid-column:span 2;background:#fff" />
+                  <input class="adm-input" placeholder="Brand" style="background:#fff" />
+                  <input class="adm-input" placeholder="Price (₦)" style="background:#fff" />
+                </div>
+                <div style="margin-top:14px;display:flex;gap:10px"><button class="btn btn--dark btn--sm" onclick="alert('Prototype — product not saved.')">Save product</button><button class="btn btn--light btn--sm" id="cancelProd">Cancel</button></div>
+              </div>
+              <div style="overflow-x:auto"><table class="adm-table" id="prodTable"></table></div>
+              <p class="muted" style="font-size:13px;margin-top:14px" id="prodCount"></p>
+            </div>
+          </section>
+
+          <!-- ORDERS -->
+          <section class="adm-panel" id="p-orders">
+            <div class="adm-cell">
+              <div class="adm-search" id="orderFilters">
+                <button class="btn btn--dark btn--sm" data-status="All">All</button>
+                <button class="btn btn--light btn--sm" data-status="Processing">Processing</button>
+                <button class="btn btn--light btn--sm" data-status="On the way">On the way</button>
+                <button class="btn btn--light btn--sm" data-status="Delivered">Delivered</button>
+              </div>
+              <div style="overflow-x:auto"><table class="adm-table" id="orderTable"></table></div>
+            </div>
+          </section>
+
+          <!-- INVENTORY -->
+          <section class="adm-panel" id="p-inventory">
+            <div class="adm-cell">
+              <div class="head" style="margin-bottom:16px"><div><span class="eyebrow"><span class="d"></span> Stock levels</span><h3 style="margin-top:8px">Warehouse inventory</h3></div><span class="tag">Lagos DC · Abuja DC</span></div>
+              <div style="overflow-x:auto"><table class="adm-table" id="invTable"></table></div>
+            </div>
+          </section>
+
+          <!-- CUSTOMERS -->
+          <section class="adm-panel" id="p-customers">
+            <div class="adm-cell">
+              <div class="head" style="margin-bottom:16px"><div><span class="eyebrow"><span class="d"></span> CRM</span><h3 style="margin-top:8px">Customers</h3></div><span class="tag tag--lime">40,128 total</span></div>
+              <div style="overflow-x:auto"><table class="adm-table" id="custTable"></table></div>
+            </div>
+          </section>
+
+          <!-- WHOLESALE -->
+          <section class="adm-panel" id="p-wholesale">
+            <div class="adm-cell">
+              <div class="head" style="margin-bottom:16px"><div><span class="eyebrow"><span class="d"></span> Medicines Direct</span><h3 style="margin-top:8px">Trade account applications</h3></div><a class="btn btn--light btn--sm" href="wholesale.html">Wholesale page <span class="a">↗</span></a></div>
+              <div style="overflow-x:auto"><table class="adm-table" id="wholeTable"></table></div>
+            </div>
+          </section>
+
+          <!-- REPORTS -->
+          <section class="adm-panel" id="p-reports">
+            <div class="bento" style="margin-bottom:22px">
+              <div class="cell cell--soft c3"><div class="num" style="color:var(--blue)">₦48.2m</div><h3 style="font-size:16px;margin-top:6px">Revenue · MTD</h3></div>
+              <div class="cell cell--soft c3"><div class="num" style="color:var(--mint-d)">4,318</div><h3 style="font-size:16px;margin-top:6px">Orders · MTD</h3></div>
+              <div class="cell cell--soft c3"><div class="num" style="color:var(--peach-d)">₦11,160</div><h3 style="font-size:16px;margin-top:6px">Avg order value</h3></div>
+              <div class="cell cell--soft c3"><div class="num" style="color:var(--lav-d)">62%</div><h3 style="font-size:16px;margin-top:6px">Repeat rate</h3></div>
+            </div>
+            <div class="bento">
+              <div class="c6"><div class="adm-cell"><div class="head" style="margin-bottom:6px"><div><span class="eyebrow"><span class="d"></span> 6 months</span><h3 style="margin-top:8px">Revenue trend</h3></div></div><div class="adm-bars" id="repBars"></div></div></div>
+              <div class="c6"><div class="adm-cell"><div class="head" style="margin-bottom:16px"><div><span class="eyebrow"><span class="d"></span> Mix</span><h3 style="margin-top:8px">Top categories</h3></div></div><div id="repCats" style="display:flex;flex-direction:column;gap:14px"></div></div></div>
+            </div>
+          </section>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div data-foot></div>
+</div>
+
+<script src="assets/data.js?v=4"></script>
+<script src="assets/app.js?v=4"></script>
+<script>
+(function () {
+  var P = Maxcare.PRODUCTS, money = Maxcare.money;
+
+  // ---- deterministic fake stock per product ----
+  function seedOf(s){ var n=0; for(var i=0;i<s.length;i++) n=(n*31+s.charCodeAt(i))>>>0; return n; }
+  function stockOf(p){ return 6 + (seedOf(p.id) % 140); }
+  var LOW = 24;
+
+  // ---- status pill helper ----
+  function statusPill(s){
+    var map = {
+      "Processing": ["var(--yellow)","var(--yellow-d)"],
+      "On the way": ["var(--sky)","var(--sky-d)"],
+      "Delivered":  ["var(--mint)","var(--mint-d)"],
+      "Active":     ["var(--mint)","var(--mint-d)"],
+      "New":        ["var(--lav)","var(--lav-d)"],
+      "Review":     ["var(--yellow)","var(--yellow-d)"],
+      "Approved":   ["var(--lime)","var(--lime-d)"]
+    };
+    var c = map[s] || ["var(--soft)","var(--ink)"];
+    return '<span class="pill" style="background:'+c[0]+';color:'+c[1]+'">'+s+'</span>';
+  }
+
+  // ---- fabricated orders ----
+  var NAMES = ["Adaeze Okonkwo","Bisi Adeyemi","Chidi Nwosu","Fatima Bello","Gbenga Ola","Halima Yusuf","Ifeoma Eze","Kunle Ade","Ngozi Umeh","Segun Bakare","Tunde Ige","Zainab Musa"];
+  var STATUSES = ["Processing","On the way","Delivered"];
+  var ORDERS = [];
+  for (var i=0;i<14;i++){
+    var sd = seedOf("ord"+i);
+    var items = 1 + (sd % 5);
+    var total = 2400 + (sd % 90) * 850;
+    ORDERS.push({
+      id: "MX-" + (10480 - i),
+      cust: NAMES[sd % NAMES.length],
+      items: items,
+      total: total,
+      status: STATUSES[sd % (i<3?3:STATUSES.length)]
+    });
+  }
+
+  // ---- KPIs ----
+  var lowList = P.map(function(p){return {p:p,s:stockOf(p)};}).filter(function(x){return x.s < LOW;});
+  document.getElementById('kpiRev').textContent = "₦1.62m";
+  document.getElementById('kpiLow').textContent = lowList.length;
+
+  // ---- sales bars ----
+  function renderBars(el, vals, labels, color){
+    var max = Math.max.apply(null, vals);
+    el.innerHTML = vals.map(function(v,i){
+      var h = Math.round(v/max*100);
+      return '<div class="bar"><div class="fill" style="height:'+h+'%;background:'+(color||'var(--blue)')+'"></div><span class="bl">'+labels[i]+'</span></div>';
+    }).join('');
+  }
+  renderBars(document.getElementById('salesBars'), [62,78,71,95,88,120,104], ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"]);
+
+  // ---- recent orders (dashboard, 6) ----
+  function orderRows(list){
+    return '<thead><tr><th>Order</th><th>Customer</th><th>Items</th><th>Total</th><th>Status</th></tr></thead><tbody>' +
+      list.map(function(o){
+        return '<tr><td style="font-weight:700">'+o.id+'</td><td>'+o.cust+'</td><td>'+o.items+'</td><td style="font-weight:700">'+money(o.total)+'</td><td>'+statusPill(o.status)+'</td></tr>';
+      }).join('') + '</tbody>';
+  }
+  document.getElementById('recentOrders').innerHTML = orderRows(ORDERS.slice(0,6));
+
+  // ---- low stock (dashboard) ----
+  document.getElementById('lowStock').innerHTML = lowList.slice(0,5).map(function(x){
+    return '<div style="display:flex;align-items:center;gap:11px">'+
+      (x.p.img?'<img class="adm-thumb" src="'+x.p.img+'" alt="">':'')+
+      '<div style="flex:1;min-width:0"><div style="font-weight:600;font-size:13px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+x.p.name+'</div><div class="muted" style="font-size:11.5px">'+x.p.brand+'</div></div>'+
+      '<span class="pill" style="background:var(--red);color:#fff">'+x.s+' left</span></div>';
+  }).join('');
+
+  // ---- PRODUCTS panel ----
+  var catSel = document.getElementById('prodCat');
+  catSel.innerHTML = '<option value="">All categories</option>' + Maxcare.CATEGORIES.map(function(c){return '<option value="'+c.slug+'">'+c.name+'</option>';}).join('');
+  function renderProducts(){
+    var q = document.getElementById('prodSearch').value.toLowerCase().trim();
+    var cat = catSel.value;
+    var list = P.filter(function(p){
+      var okC = !cat || p.category === cat;
+      var okQ = !q || (p.name+" "+p.brand).toLowerCase().indexOf(q) > -1;
+      return okC && okQ;
+    });
+    document.getElementById('prodTable').innerHTML =
+      '<thead><tr><th>Product</th><th>Brand</th><th>Category</th><th>Price</th><th>Stock</th><th>Status</th></tr></thead><tbody>' +
+      list.map(function(p){
+        var s = stockOf(p);
+        var cn = (Maxcare.cat(p.category)||{}).name || p.category;
+        return '<tr>'+
+          '<td><div style="display:flex;align-items:center;gap:11px">'+(p.img?'<img class="adm-thumb" src="'+p.img+'" alt="">':'')+'<span style="font-weight:600">'+p.name+'</span></div></td>'+
+          '<td>'+p.brand+'</td><td class="muted">'+cn+'</td><td style="font-weight:700">'+money(p.price)+'</td>'+
+          '<td>'+(s<LOW?'<span style="color:var(--red);font-weight:700">'+s+'</span>':s)+'</td>'+
+          '<td>'+statusPill('Active')+'</td></tr>';
+      }).join('') + '</tbody>';
+    document.getElementById('prodCount').textContent = "Showing " + list.length + " of " + P.length + " products";
+  }
+  document.getElementById('prodSearch').addEventListener('input', renderProducts);
+  catSel.addEventListener('change', renderProducts);
+  document.getElementById('addProdBtn').addEventListener('click', function(){
+    var f = document.getElementById('addProdForm'); f.style.display = f.style.display==='none'?'block':'none';
+  });
+  document.getElementById('cancelProd').addEventListener('click', function(){ document.getElementById('addProdForm').style.display='none'; });
+  renderProducts();
+
+  // ---- ORDERS panel (filterable) ----
+  var orderFilter = "All";
+  function renderOrders(){
+    var list = orderFilter==="All" ? ORDERS : ORDERS.filter(function(o){return o.status===orderFilter;});
+    document.getElementById('orderTable').innerHTML = orderRows(list);
+  }
+  document.getElementById('orderFilters').addEventListener('click', function(ev){
+    var b = ev.target.closest('[data-status]'); if(!b) return;
+    orderFilter = b.getAttribute('data-status');
+    this.querySelectorAll('button').forEach(function(x){ x.className = 'btn btn--light btn--sm'; });
+    b.className = 'btn btn--dark btn--sm';
+    renderOrders();
+  });
+  renderOrders();
+
+  // ---- INVENTORY panel ----
+  var inv = P.map(function(p){return {p:p,s:stockOf(p)};}).sort(function(a,b){return a.s-b.s;});
+  document.getElementById('invTable').innerHTML =
+    '<thead><tr><th>Product</th><th>SKU</th><th>On hand</th><th>Status</th><th></th></tr></thead><tbody>' +
+    inv.map(function(x){
+      var s = x.s, lvl = s<LOW ? statusPill('Review').replace('Review','Low') : (s<45? '<span class="pill" style="background:var(--yellow);color:var(--yellow-d)">Fair</span>' : '<span class="pill" style="background:var(--mint);color:var(--mint-d)">Healthy</span>');
+      return '<tr>'+
+        '<td><div style="display:flex;align-items:center;gap:11px">'+(x.p.img?'<img class="adm-thumb" src="'+x.p.img+'" alt="">':'')+'<span style="font-weight:600">'+x.p.name+'</span></div></td>'+
+        '<td class="muted" style="font-family:monospace;font-size:12px">'+x.p.id.toUpperCase()+'</td>'+
+        '<td style="font-weight:700'+(s<LOW?';color:var(--red)':'')+'">'+s+'</td>'+
+        '<td>'+lvl+'</td>'+
+        '<td style="text-align:right"><button class="btn btn--light btn--sm restock">Restock</button></td></tr>';
+    }).join('') + '</tbody>';
+  document.getElementById('invTable').addEventListener('click', function(ev){
+    var b = ev.target.closest('.restock'); if(!b) return;
+    b.textContent = 'Ordered ✓'; b.className = 'btn btn--lime btn--sm';
+  });
+
+  // ---- CUSTOMERS panel ----
+  var CITIES = ["Lagos","Abuja"];
+  document.getElementById('custTable').innerHTML =
+    '<thead><tr><th>Customer</th><th>City</th><th>Orders</th><th>Lifetime value</th><th>Tier</th></tr></thead><tbody>' +
+    NAMES.map(function(n,i){
+      var sd = seedOf("cust"+n);
+      var orders = 3 + (sd % 40);
+      var ltv = 18000 + (sd % 120) * 4200;
+      var tier = ltv > 350000 ? 'Approved' : (ltv > 180000 ? 'Active' : 'New');
+      var tl = tier==='Approved'?'Gold':(tier==='Active'?'Silver':'Bronze');
+      return '<tr><td style="font-weight:600">'+n+'</td><td class="muted">'+CITIES[sd%2]+'</td><td>'+orders+'</td><td style="font-weight:700">'+money(ltv)+'</td><td>'+statusPill(tier).replace(tier,tl)+'</td></tr>';
+    }).join('') + '</tbody>';
+
+  // ---- WHOLESALE panel ----
+  var APPS = [
+    {biz:"HealthPlus Ikeja",type:"Pharmacy",city:"Lagos",vol:"₦500k–₦2m",status:"New"},
+    {biz:"Gaduwa Family Clinic",type:"Clinic",city:"Abuja",vol:"₦150k–₦500k",status:"Review"},
+    {biz:"MedRite Chemists",type:"Pharmacy",city:"Lagos",vol:"Over ₦2m",status:"New"},
+    {biz:"Wuse Wellness Store",type:"Retailer",city:"Abuja",vol:"Under ₦150k",status:"Approved"},
+    {biz:"Lekki Care Pharmacy",type:"Pharmacy",city:"Lagos",vol:"₦150k–₦500k",status:"Review"},
+    {biz:"Garki Diagnostics",type:"Clinic",city:"Abuja",vol:"₦500k–₦2m",status:"Approved"}
+  ];
+  document.getElementById('wholeTable').innerHTML =
+    '<thead><tr><th>Business</th><th>Type</th><th>City</th><th>Est. monthly</th><th>Status</th><th></th></tr></thead><tbody>' +
+    APPS.map(function(a){
+      return '<tr><td style="font-weight:600">'+a.biz+'</td><td class="muted">'+a.type+'</td><td class="muted">'+a.city+'</td><td>'+a.vol+'</td><td>'+statusPill(a.status)+'</td>'+
+        '<td style="text-align:right;white-space:nowrap">'+(a.status==='Approved'?'<button class="btn btn--light btn--sm wa">Review</button>':'<button class="btn btn--dark btn--sm wa">Approve</button>')+'</td></tr>';
+    }).join('') + '</tbody>';
+  document.getElementById('wholeTable').addEventListener('click', function(ev){
+    var b = ev.target.closest('.wa'); if(!b) return;
+    b.textContent = 'Done ✓'; b.className = 'btn btn--lime btn--sm';
+  });
+
+  // ---- REPORTS panel ----
+  renderBars(document.getElementById('repBars'), [31,36,34,41,45,48], ["Feb","Mar","Apr","May","Jun","Jul"], "var(--lav)");
+  var catRev = [["Vitamins & Supplements",92],["Skincare",78],["Pain & Medicine",64],["Baby & Mother",51],["Devices",39]];
+  var mx = 92;
+  document.getElementById('repCats').innerHTML = catRev.map(function(c){
+    return '<div><div style="display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-bottom:6px"><span>'+c[0]+'</span><span class="muted">'+c[1]+'%</span></div>'+
+      '<div style="height:9px;background:var(--soft);border-radius:99px;overflow:hidden"><div style="height:100%;width:'+Math.round(c[1]/mx*100)+'%;background:var(--blue);border-radius:99px"></div></div></div>';
+  }).join('');
+
+  // ---- panel switching ----
+  var titles = {dashboard:"Dashboard",orders:"Orders",products:"Products",inventory:"Inventory",customers:"Customers",wholesale:"Wholesale applications",reports:"Reports"};
+  function go(name){
+    document.querySelectorAll('.adm-nav[data-panel]').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-panel')===name); });
+    document.querySelectorAll('.adm-panel').forEach(function(p){ p.classList.toggle('on', p.id==='p-'+name); });
+    document.getElementById('admTitle').textContent = titles[name] || "Dashboard";
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  document.querySelectorAll('.adm-nav[data-panel]').forEach(function(b){
+    b.addEventListener('click', function(){ go(b.getAttribute('data-panel')); });
+  });
+  document.querySelectorAll('[data-goto]').forEach(function(b){
+    b.addEventListener('click', function(){ go(b.getAttribute('data-goto')); });
+  });
+})();
+</script>
+</body>
+</html>

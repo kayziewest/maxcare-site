@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Checkout — Maxcare Pharmacy</title>
+<meta name="description" content="Secure checkout at Maxcare. Contact, delivery and payment in a few taps. Free delivery over ₦10,000 across Lagos & Abuja. Big Smiles Always." />
+<link rel="stylesheet" href="assets/styles.css?v=4" />
+</head>
+<body>
+<div class="page">
+  <div data-nav></div>
+
+  <main class="wrap">
+
+    <!-- HEADING + PROGRESS -->
+    <section class="sec--tight">
+      <div class="reveal">
+        <span class="eyebrow"><span class="d"></span> Checkout</span>
+        <h2 class="h2" style="margin-top:12px">Almost at big smiles</h2>
+        <div id="progress" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:18px">
+          <span class="tag tag--ink">1 · Cart</span>
+          <span class="tag">2 · Details</span>
+          <span class="tag">3 · Payment</span>
+          <span class="tag">4 · Done</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHECKOUT BODY -->
+    <section class="sec--tight" style="padding-top:0" id="checkoutMain">
+      <div class="bento reveal" style="align-items:start">
+
+        <!-- LEFT: FORMS -->
+        <div class="c8">
+
+          <!-- 1. Contact -->
+          <div class="cell cell--soft" style="min-height:auto;padding:26px;margin-bottom:16px">
+            <h3 class="h3" style="font-weight:800">Contact</h3>
+            <p class="muted" style="font-size:13.5px;margin-top:4px">So we can send your order updates.</p>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px">
+              <input id="f_name" placeholder="Full name" style="grid-column:span 2;border:1.5px solid var(--line);border-radius:999px;padding:13px 18px;font-family:inherit;font-size:14.5px;background:#fff" />
+              <input id="f_email" type="email" placeholder="Email address" style="border:1.5px solid var(--line);border-radius:999px;padding:13px 18px;font-family:inherit;font-size:14.5px;background:#fff" />
+              <input id="f_phone" placeholder="Phone (+234…)" style="border:1.5px solid var(--line);border-radius:999px;padding:13px 18px;font-family:inherit;font-size:14.5px;background:#fff" />
+            </div>
+          </div>
+
+          <!-- 2. Delivery -->
+          <div class="cell cell--soft" style="min-height:auto;padding:26px;margin-bottom:16px">
+            <h3 class="h3" style="font-weight:800">Delivery address</h3>
+            <p class="muted" style="font-size:13.5px;margin-top:4px">We deliver across Lagos & Abuja.</p>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px">
+              <input id="f_addr" placeholder="Street address" style="grid-column:span 2;border:1.5px solid var(--line);border-radius:999px;padding:13px 18px;font-family:inherit;font-size:14.5px;background:#fff" />
+              <select id="f_city" style="border:1.5px solid var(--line);border-radius:999px;padding:13px 18px;font-family:inherit;font-size:14.5px;background:#fff;color:var(--ink);appearance:none">
+                <option value="">City</option>
+                <option>Lagos</option>
+                <option>Abuja</option>
+              </select>
+              <input id="f_area" placeholder="Area / LGA" style="border:1.5px solid var(--line);border-radius:999px;padding:13px 18px;font-family:inherit;font-size:14.5px;background:#fff" />
+              <input id="f_notes" placeholder="Delivery notes (optional)" style="grid-column:span 2;border:1.5px solid var(--line);border-radius:999px;padding:13px 18px;font-family:inherit;font-size:14.5px;background:#fff" />
+            </div>
+
+            <p style="font-weight:700;font-size:14px;margin-top:20px;margin-bottom:10px">Delivery method</p>
+            <div id="delivMethod" style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+              <button class="opt" data-deliv="home" type="button" style="text-align:left;border:1.5px solid var(--ink);background:#fff;border-radius:18px;padding:14px 16px">
+                <b style="font-size:14.5px">Home delivery</b>
+                <span style="display:block;font-size:12.5px;color:var(--muted);margin-top:2px">To your door · same-day before 4pm</span>
+              </button>
+              <button class="opt" data-deliv="pickup" type="button" style="text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:18px;padding:14px 16px">
+                <b style="font-size:14.5px">Pickup at store</b>
+                <span style="display:block;font-size:12.5px;color:var(--muted);margin-top:2px">Collect free from any Maxcare</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 3. Payment -->
+          <div class="cell cell--soft" style="min-height:auto;padding:26px">
+            <h3 class="h3" style="font-weight:800">Payment method</h3>
+            <p class="muted" style="font-size:13.5px;margin-top:4px">You’ll be redirected to a secure gateway.</p>
+            <div id="payMethod" style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px">
+              <button class="pay" data-pay="card" type="button" style="text-align:left;border:1.5px solid var(--ink);background:#fff;border-radius:18px;padding:16px 15px">
+                <div style="font-size:22px">💳</div>
+                <b style="display:block;font-size:14.5px;margin-top:8px">Card</b>
+                <span style="font-size:12px;color:var(--muted)">Visa · Verve · Master</span>
+              </button>
+              <button class="pay" data-pay="transfer" type="button" style="text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:18px;padding:16px 15px">
+                <div style="font-size:22px">🏦</div>
+                <b style="display:block;font-size:14.5px;margin-top:8px">Bank transfer</b>
+                <span style="font-size:12px;color:var(--muted)">Instant confirmation</span>
+              </button>
+              <button class="pay" data-pay="pod" type="button" style="text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:18px;padding:16px 15px">
+                <div style="font-size:22px">💵</div>
+                <b style="display:block;font-size:14.5px;margin-top:8px">Pay on delivery</b>
+                <span style="font-size:12px;color:var(--muted)">Cash or card at door</span>
+              </button>
+            </div>
+            <p class="muted" style="font-size:12.5px;margin-top:14px">🔒 We never store card numbers. Payment is handled by our secure gateway.</p>
+          </div>
+
+        </div>
+
+        <!-- RIGHT: STICKY SUMMARY -->
+        <div class="c4" id="checkoutSummary"></div>
+
+      </div>
+    </section>
+
+    <!-- SUCCESS (hidden until placed) -->
+    <section class="sec" id="successPanel" style="display:none">
+      <div class="cell cell--ink c12 reveal in" style="min-height:auto;padding:clamp(34px,5vw,64px);text-align:center;align-items:center">
+        <div style="font-size:52px">🎉</div>
+        <span class="eyebrow" style="color:#fff;justify-content:center;margin-top:10px"><span class="d"></span> Order confirmed</span>
+        <h2 class="h2" style="color:#fff;margin-top:12px;max-width:18ch">Big smiles — your order is on the way!</h2>
+        <p style="opacity:.85;max-width:44ch;margin-top:10px">We’ve sent a confirmation to your email. A pharmacist checks every order before it leaves us.</p>
+        <div style="background:#fff;color:var(--ink);border-radius:18px;padding:16px 22px;margin-top:22px;display:inline-flex;flex-direction:column;gap:2px">
+          <span class="muted" style="font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase">Order number</span>
+          <b id="orderNo" style="font-size:22px;letter-spacing:.02em">MX-000000</b>
+        </div>
+        <div style="margin-top:22px;display:flex;gap:12px;flex-wrap:wrap;justify-content:center">
+          <a class="btn btn--light" href="index.html">Continue shopping <span class="a">↗</span></a>
+          <a class="btn btn--lime" href="account.html">Track my order <span class="a">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div data-foot></div>
+</div>
+
+<script src="assets/data.js?v=4"></script>
+<script src="assets/app.js?v=4"></script>
+<script>
+  var M = Maxcare, money = M.money;
+  var summary = document.getElementById('checkoutSummary');
+
+  // selectable pills / tiles
+  function wireSelect(containerId, attr, selBorder){
+    var box = document.getElementById(containerId);
+    box.addEventListener('click', function(ev){
+      var b = ev.target.closest('['+attr+']'); if(!b) return;
+      box.querySelectorAll('['+attr+']').forEach(function(el){ el.style.borderColor = 'var(--line)'; });
+      b.style.borderColor = selBorder;
+    });
+  }
+  wireSelect('delivMethod','data-deliv','var(--ink)');
+  wireSelect('payMethod','data-pay','var(--ink)');
+
+  function renderSummary(){
+    var items = M.cart.items();
+    var sub = M.cart.subtotal();
+    var free = sub >= 10000;
+    var delivery = free ? 0 : 1500;
+    var total = sub + delivery;
+
+    var rows = items.length ? items.map(function(it){
+      var p = it.product;
+      return '<div style="display:flex;gap:12px;align-items:center">'
+        + '<div style="position:relative;flex:none;width:52px;height:52px;border-radius:12px;overflow:hidden;background:#fff"><img src="'+p.img+'" alt="'+p.name+'" style="width:100%;height:100%;object-fit:cover"><span style="position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;border-radius:999px;background:var(--ink);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 5px">'+it.qty+'</span></div>'
+        + '<div style="flex:1;min-width:0"><div style="font-weight:600;font-size:13.5px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+p.name+'</div><div class="muted" style="font-size:12px">'+p.brand+'</div></div>'
+        + '<div style="font-weight:700;font-size:13.5px;white-space:nowrap">'+money(p.price*it.qty)+'</div>'
+      + '</div>';
+    }).join('') : '<p class="muted" style="font-size:13.5px">Your cart is empty. <a href="index.html" style="color:var(--ink);font-weight:600;text-decoration:underline">Add something</a> to check out.</p>';
+
+    summary.innerHTML = '<div class="cell cell--soft" style="min-height:auto;padding:24px;position:sticky;top:90px">'
+      + '<h3 class="h3" style="font-weight:800">Order summary</h3>'
+      + '<div style="display:flex;flex-direction:column;gap:12px;margin-top:16px">'+rows+'</div>'
+      + '<div style="border-top:1px solid var(--line);margin-top:18px;padding-top:16px;display:flex;flex-direction:column;gap:10px;font-size:14px">'
+        + '<div style="display:flex;justify-content:space-between"><span class="muted">Subtotal</span><span style="font-weight:600">'+money(sub)+'</span></div>'
+        + '<div style="display:flex;justify-content:space-between"><span class="muted">Delivery</span><span style="font-weight:600">'+(free ? 'Free' : money(delivery))+'</span></div>'
+        + '<div style="border-top:1px solid var(--line);padding-top:10px;display:flex;justify-content:space-between;align-items:baseline"><span style="font-weight:700">Total</span><span style="font-weight:800;font-size:22px;letter-spacing:-.02em">'+money(total)+'</span></div>'
+      + '</div>'
+      + '<button id="placeOrder" class="btn btn--dark" style="width:100%;justify-content:center;margin-top:18px'+(items.length?'':';opacity:.5;pointer-events:none')+'">Place order · '+money(total)+' <span class="a">↗</span></button>'
+      + '<p class="muted" style="font-size:12px;margin-top:12px;text-align:center">🔒 Secure checkout · Big Smiles Always</p>'
+    + '</div>';
+
+    var po = document.getElementById('placeOrder');
+    if(po && items.length) po.addEventListener('click', placeOrder);
+  }
+
+  function placeOrder(){
+    M.cart.clear();
+    var n = 'MX-' + String(Math.floor(100000 + Math.random()*900000));
+    document.getElementById('orderNo').textContent = n;
+    document.getElementById('checkoutMain').style.display = 'none';
+    var prog = document.getElementById('progress');
+    prog.innerHTML = ['Cart','Details','Payment','Done'].map(function(s,i){
+      return '<span class="tag'+(i===3?' tag--lime':' tag--ink')+'">'+(i+1)+' · '+s+'</span>';
+    }).join('');
+    var sp = document.getElementById('successPanel');
+    sp.style.display = '';
+    sp.scrollIntoView({behavior:'smooth', block:'start'});
+  }
+
+  renderSummary();
+</script>
+</body>
+</html>

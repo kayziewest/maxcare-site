@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Your Cart — Maxcare Pharmacy</title>
+<meta name="description" content="Review your Maxcare basket, update quantities and checkout. Free delivery over ₦10,000 across Lagos & Abuja. Big Smiles Always." />
+<link rel="stylesheet" href="assets/styles.css?v=4" />
+</head>
+<body>
+<div class="page">
+  <div data-nav></div>
+
+  <main class="wrap">
+
+    <!-- HEADING BAND -->
+    <section class="sec--tight">
+      <div class="head reveal" style="margin-bottom:8px">
+        <div>
+          <span class="eyebrow"><span class="d"></span> Your cart</span>
+          <h2 class="h2" style="margin-top:12px">Review your basket</h2>
+        </div>
+        <a class="btn btn--light btn--sm" href="index.html">Keep shopping <span class="a">↗</span></a>
+      </div>
+    </section>
+
+    <!-- CART GRID -->
+    <section class="sec--tight" style="padding-top:0">
+      <div class="bento reveal" id="cartGrid" style="align-items:start">
+        <div class="c8" id="cartList"></div>
+        <div class="c4" id="cartSummary"></div>
+      </div>
+    </section>
+
+    <!-- YOU MAY ALSO LIKE -->
+    <section class="sec">
+      <div class="head reveal">
+        <div><span class="eyebrow"><span class="d"></span> Handpicked</span><h2 class="h2" style="margin-top:12px">You may also like</h2></div>
+        <a class="btn btn--light btn--sm" href="index.html">View all <span class="a">↗</span></a>
+      </div>
+      <div class="prow reveal" id="alsoLike"></div>
+    </section>
+
+  </main>
+
+  <div data-foot></div>
+</div>
+
+<script src="assets/data.js?v=4"></script>
+<script src="assets/app.js?v=4"></script>
+<script>
+  var M = Maxcare, money = M.money;
+  var list = document.getElementById('cartList');
+  var summary = document.getElementById('cartSummary');
+
+  function trustChips(){
+    return '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:16px">'
+      + ['Authentic','Secure payment','Same-day delivery'].map(function(t){
+          return '<span class="tag" style="font-size:12px;gap:6px"><span style="width:6px;height:6px;border-radius:50%;background:var(--red)"></span>'+t+'</span>';
+        }).join('')
+      + '</div>';
+  }
+
+  function lineRow(it){
+    var p = it.product, line = p.price * it.qty;
+    return '<div style="background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px;display:flex;gap:16px;align-items:center;margin-bottom:14px">'
+      + '<a href="product.html?id='+p.id+'" style="flex:none;width:88px;height:88px;border-radius:16px;overflow:hidden;background:var(--soft)"><img src="'+p.img+'" alt="'+p.name+'" style="width:100%;height:100%;object-fit:cover" loading="lazy"></a>'
+      + '<div style="flex:1;min-width:0">'
+        + '<span class="prod__brand">'+p.brand+'</span>'
+        + '<a class="prod__name" href="product.html?id='+p.id+'" style="display:block;font-size:15.5px;margin:2px 0 4px">'+p.name+'</a>'
+        + '<span class="muted" style="font-size:13px">'+money(p.price)+' each</span>'
+      + '</div>'
+      + '<div style="display:inline-flex;align-items:center;gap:2px;border:1.5px solid var(--line);border-radius:999px;padding:5px 6px;flex:none">'
+        + '<button data-dec="'+p.id+'" aria-label="Decrease quantity" style="width:32px;height:32px;border-radius:50%;border:0;background:var(--soft);color:var(--ink);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:600;line-height:1">−</button>'
+        + '<span style="min-width:30px;text-align:center;font-weight:700;font-size:15px">'+it.qty+'</span>'
+        + '<button data-inc="'+p.id+'" aria-label="Increase quantity" style="width:32px;height:32px;border-radius:50%;border:0;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:600;line-height:1">+</button>'
+      + '</div>'
+      + '<div style="text-align:right;min-width:96px;flex:none">'
+        + '<div style="font-weight:800;font-size:17px;letter-spacing:-.02em">'+money(line)+'</div>'
+        + '<button data-rm="'+p.id+'" style="border:0;background:none;color:var(--muted);font-size:12.5px;font-weight:600;margin-top:4px;padding:2px 0">✕ Remove</button>'
+      + '</div>'
+    + '</div>';
+  }
+
+  function emptyState(){
+    return '<div class="cell cell--soft c12" style="min-height:auto;padding:clamp(30px,4vw,54px);align-items:center;text-align:center">'
+      + '<div style="font-size:44px;margin-bottom:6px">🛒</div>'
+      + '<h3 class="h3" style="font-weight:800">Your basket is empty</h3>'
+      + '<p style="max-width:36ch;margin-top:8px">No smiles in here yet. Browse our shelves and add a few essentials — delivery is free over ₦10,000.</p>'
+      + '<a class="btn btn--dark" href="index.html" style="margin-top:18px">Start shopping <span class="a">↗</span></a>'
+    + '</div>';
+  }
+
+  function render(){
+    var items = M.cart.items();
+    if(!items.length){
+      list.className = '';
+      list.style.gridColumn = 'span 12';
+      list.innerHTML = '<div class="bento">'+emptyState()+'</div>';
+      summary.style.display = 'none';
+      return;
+    }
+    list.className = 'c8';
+    list.style.gridColumn = '';
+    summary.style.display = '';
+
+    list.innerHTML = items.map(lineRow).join('')
+      + '<p class="muted" style="font-size:13px;margin-top:4px">Prices include VAT. You can review everything again at checkout.</p>';
+
+    var sub = M.cart.subtotal();
+    var free = sub >= 10000;
+    var delivery = free ? 0 : 1500;
+    var total = sub + delivery;
+    var toFree = 10000 - sub;
+
+    summary.innerHTML = '<div class="cell cell--soft" style="min-height:auto;padding:24px;position:sticky;top:90px">'
+      + '<h3 class="h3" style="font-weight:800">Order summary</h3>'
+      + (toFree > 0
+          ? '<p class="muted" style="font-size:13px;margin-top:6px">Add <b style="color:var(--ink)">'+money(toFree)+'</b> more for free delivery.</p>'
+          : '<p style="font-size:13px;margin-top:6px;color:var(--mint-d);font-weight:600">You’ve unlocked free delivery 🎉</p>')
+      + '<div style="margin-top:18px;display:flex;flex-direction:column;gap:12px;font-size:14.5px">'
+        + '<div style="display:flex;justify-content:space-between"><span class="muted">Subtotal</span><span style="font-weight:600">'+money(sub)+'</span></div>'
+        + '<div style="display:flex;justify-content:space-between"><span class="muted">Delivery</span><span style="font-weight:600">'+(free ? 'Free' : money(delivery))+'</span></div>'
+        + '<div style="border-top:1px solid var(--line);padding-top:12px;display:flex;justify-content:space-between;align-items:baseline"><span style="font-weight:700">Total</span><span style="font-weight:800;font-size:22px;letter-spacing:-.02em">'+money(total)+'</span></div>'
+      + '</div>'
+      + '<div style="display:flex;gap:8px;margin-top:18px">'
+        + '<input id="promo" placeholder="Promo code" style="flex:1;min-width:0;border:1.5px solid var(--line);border-radius:999px;padding:12px 16px;font-family:inherit;font-size:14px;background:#fff" />'
+        + '<button id="promoBtn" class="btn btn--light btn--sm">Apply</button>'
+      + '</div>'
+      + '<p id="promoMsg" class="muted" style="font-size:12px;margin-top:8px;display:none"></p>'
+      + '<a class="btn btn--dark" href="checkout.html" style="width:100%;justify-content:center;margin-top:16px">Checkout · '+money(total)+' <span class="a">↗</span></a>'
+      + trustChips()
+    + '</div>';
+
+    var pb = document.getElementById('promoBtn');
+    if(pb) pb.addEventListener('click', function(){
+      var v = (document.getElementById('promo').value || '').trim();
+      var msg = document.getElementById('promoMsg');
+      msg.style.display = 'block';
+      if(!v){ msg.textContent = 'Enter a code to apply.'; msg.style.color = 'var(--muted)'; }
+      else if(v.toUpperCase() === 'SMILE20'){ msg.textContent = '✓ SMILE20 saved — discount applied at checkout.'; msg.style.color = 'var(--mint-d)'; }
+      else { msg.textContent = 'That code isn’t valid. Try SMILE20.'; msg.style.color = 'var(--muted)'; }
+    });
+  }
+
+  // delegated stepper + remove
+  document.addEventListener('click', function(ev){
+    var inc = ev.target.closest('[data-inc]');
+    var dec = ev.target.closest('[data-dec]');
+    var rm  = ev.target.closest('[data-rm]');
+    if(inc){ var id=inc.getAttribute('data-inc'); var q=M.cart.items().find(function(i){return i.product.id===id;}); M.cart.setQty(id,(q?q.qty:0)+1); render(); }
+    if(dec){ var id2=dec.getAttribute('data-dec'); var q2=M.cart.items().find(function(i){return i.product.id===id2;}); M.cart.setQty(id2,(q2?q2.qty:1)-1); render(); }
+    if(rm){ M.cart.remove(rm.getAttribute('data-rm')); render(); }
+  });
+
+  render();
+  Maxcare.renderProducts('#alsoLike', Maxcare.featured());
+</script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sign in — Maxcare Pharmacy</title>
+<meta name="description" content="Sign in to Maxcare or create a free account for faster checkout, order tracking and Maxcare Rewards. Big Smiles Always." />
+<link rel="stylesheet" href="assets/styles.css?v=4" />
+</head>
+<body>
+<div class="page">
+  <div data-nav></div>
+
+  <main class="wrap">
+
+    <section class="sec--tight">
+      <div class="bento reveal" style="align-items:stretch">
+
+        <!-- LEFT: welcome photo panel -->
+        <div class="cell cell--photo c6 tall" style="min-height:clamp(440px,52vw,600px)">
+          <img src="https://images.pexels.com/photos/7800414/pexels-photo-7800414.jpeg?auto=compress&cs=tinysrgb&w=1000&h=1100&fit=crop" alt="Maxcare pharmacist helping a customer">
+          <div class="top"><span class="tag tag--glass">🟢 Welcome to Maxcare</span></div>
+          <h2 class="h2" style="color:#fff;max-width:14ch">Big smiles start the moment you sign in.</h2>
+          <p style="max-width:34ch">Big smiles, faster checkout, order tracking — and member prices you'll actually feel. Your health, made easy.</p>
+        </div>
+
+        <!-- RIGHT: auth card -->
+        <div class="c6">
+          <div style="background:#fff;border:1.5px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--sh);padding:clamp(24px,3vw,40px);height:100%;display:flex;flex-direction:column">
+
+            <span class="eyebrow"><span class="d"></span> Your account</span>
+            <h3 class="h3" style="margin-top:10px" id="authTitle">Welcome back</h3>
+            <p class="muted" style="font-size:14px;margin-top:4px" id="authSub">Sign in to pick up where you left off.</p>
+
+            <!-- tab toggle -->
+            <div style="display:flex;gap:6px;background:var(--soft);border-radius:999px;padding:5px;margin-top:22px">
+              <button type="button" class="authtab" data-tab="signin" style="flex:1;border:0;border-radius:999px;padding:11px 14px;font-weight:700;font-size:14.5px;background:var(--ink);color:#fff;transition:background .2s,color .2s">Sign in</button>
+              <button type="button" class="authtab" data-tab="register" style="flex:1;border:0;border-radius:999px;padding:11px 14px;font-weight:700;font-size:14.5px;background:transparent;color:var(--ink2);transition:background .2s,color .2s">Create account</button>
+            </div>
+
+            <!-- SIGN IN -->
+            <form id="signinForm" style="margin-top:24px;display:flex;flex-direction:column;gap:14px">
+              <label style="display:block">
+                <span style="font-size:13px;font-weight:600;color:var(--ink2)">Email address</span>
+                <input type="email" required placeholder="you@email.com" autocomplete="email" style="width:100%;border:1.5px solid var(--line);border-radius:999px;padding:13px 18px;font-family:inherit;font-size:14px;margin-top:6px;background:#fff" />
+              </label>
+              <label style="display:block">
+                <span style="font-size:13px;font-weight:600;color:var(--ink2)">Password</span>
+                <input type="password" required placeholder="Enter your password" autocomplete="current-password" style="width:100%;border:1.5px solid var(--line);border-radius:999px;padding:13px 18px;font-family:inherit;font-size:14px;margin-top:6px;background:#fff" />
+              </label>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+                <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--ink2);cursor:pointer">
+                  <input type="checkbox" style="width:16px;height:16px;accent-color:var(--blue)" /> Remember me
+                </label>
+                <a href="#" onclick="return false" style="font-size:13.5px;font-weight:600;color:var(--blue)">Forgot password?</a>
+              </div>
+              <button type="submit" class="btn btn--dark" style="width:100%;justify-content:center;margin-top:4px">Sign in <span class="a">↗</span></button>
+
+              <div style="display:flex;align-items:center;gap:12px;margin:6px 0;color:var(--muted);font-size:12.5px;font-weight:600">
+                <span style="flex:1;height:1px;background:var(--line)"></span>OR<span style="flex:1;height:1px;background:var(--line)"></span>
+              </div>
+
+              <button type="button" class="btn btn--light" style="width:100%;justify-content:center" onclick="return false">
+                <span style="font-weight:800;font-size:16px;font-family:Arial,sans-serif"><span style="color:#4285F4">G</span><span style="color:#EA4335">o</span><span style="color:#FBBC05">o</span><span style="color:#4285F4">g</span><span style="color:#34A853">l</span><span style="color:#EA4335">e</span></span>
+                &nbsp;Continue with Google
+              </button>
+            </form>
+
+            <!-- REGISTER -->
+            <form id="registerForm" style="margin-top:24px;display:none;flex-direction:column;gap:14px">
+              <label style="display:block">
+                <span style="font-size:13px;font-weight:600;color:var(--ink2)">Full name</span>
+                <input type="text" required placeholder="Amara Okafor" autocomplete="name" style="width:100%;border:1.5px solid var(--line);border-radius:999px;padding:13px 18px;font-family:inherit;font-size:14px;margin-top:6px;background:#fff" />
+              </label>
+              <label style="display:block">
+                <span style="font-size:13px;font-weight:600;color:var(--ink2)">Email address</span>
+                <input type="email" required placeholder="you@email.com" autocomplete="email" style="width:100%;border:1.5px solid var(--line);border-radius:999px;padding:13px 18px;font-family:inherit;font-size:14px;margin-top:6px;background:#fff" />
+              </label>
+              <label style="display:block">
+                <span style="font-size:13px;font-weight:600;color:var(--ink2)">Phone number</span>
+                <input type="tel" required placeholder="+234 800 000 0000" autocomplete="tel" style="width:100%;border:1.5px solid var(--line);border-radius:999px;padding:13px 18px;font-family:inherit;font-size:14px;margin-top:6px;background:#fff" />
+              </label>
+              <label style="display:block">
+                <span style="font-size:13px;font-weight:600;color:var(--ink2)">Password</span>
+                <input type="password" required placeholder="Create a password" autocomplete="new-password" style="width:100%;border:1.5px solid var(--line);border-radius:999px;padding:13px 18px;font-family:inherit;font-size:14px;margin-top:6px;background:#fff" />
+              </label>
+              <label style="display:flex;align-items:flex-start;gap:9px;font-size:13.5px;color:var(--ink2);cursor:pointer;padding:6px 2px">
+                <input type="checkbox" checked style="width:16px;height:16px;margin-top:2px;accent-color:var(--blue)" />
+                <span>Join <b>Maxcare Rewards</b> — earn points on every order and get <b style="color:var(--blue)">20% off</b> your first shop.</span>
+              </label>
+              <button type="submit" class="btn btn--dark" style="width:100%;justify-content:center;margin-top:4px">Create account <span class="a">↗</span></button>
+              <p class="muted" style="font-size:12px;text-align:center;margin-top:2px">By continuing you agree to Maxcare's Terms & Privacy Policy.</p>
+            </form>
+
+            <p class="muted" style="font-size:12.5px;margin-top:auto;padding-top:22px">Need a hand? Call a pharmacist on <b style="color:var(--ink)">+234 913 936 9370</b>, 8am–9pm.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- trust strip -->
+    <section class="sec--tight">
+      <div class="bento reveal">
+        <div class="cell cell--soft c3" style="min-height:130px;justify-content:center"><h3 style="font-size:17px">Faster checkout</h3><p>Saved details & addresses</p></div>
+        <div class="cell cell--soft c3" style="min-height:130px;justify-content:center"><h3 style="font-size:17px">Track every order</h3><p>Live status, door to door</p></div>
+        <div class="cell cell--soft c3" style="min-height:130px;justify-content:center"><h3 style="font-size:17px">Member prices</h3><p>Earn points on every smile</p></div>
+        <div class="cell cell--soft c3" style="min-height:130px;justify-content:center"><h3 style="font-size:17px">Your prescriptions</h3><p>Upload & reorder in taps</p></div>
+      </div>
+    </section>
+
+  </main>
+
+  <div data-foot></div>
+</div>
+
+<script src="assets/data.js?v=4"></script>
+<script src="assets/app.js?v=4"></script>
+<script>
+  (function(){
+    var tabs = document.querySelectorAll('.authtab');
+    var signin = document.getElementById('signinForm');
+    var register = document.getElementById('registerForm');
+    var title = document.getElementById('authTitle');
+    var sub = document.getElementById('authSub');
+    function show(which){
+      var isReg = which === 'register';
+      signin.style.display = isReg ? 'none' : 'flex';
+      register.style.display = isReg ? 'flex' : 'none';
+      title.textContent = isReg ? 'Create your account' : 'Welcome back';
+      sub.textContent = isReg ? 'A minute to join — a smile every time you shop.' : 'Sign in to pick up where you left off.';
+      tabs.forEach(function(t){
+        var on = t.getAttribute('data-tab') === which;
+        t.style.background = on ? 'var(--ink)' : 'transparent';
+        t.style.color = on ? '#fff' : 'var(--ink2)';
+      });
+    }
+    tabs.forEach(function(t){ t.addEventListener('click', function(){ show(t.getAttribute('data-tab')); }); });
+    // Prototype only — do NOT authenticate. Redirect to the dashboard.
+    signin.addEventListener('submit', function(e){ e.preventDefault(); location.href = 'account.html'; });
+    register.addEventListener('submit', function(e){ e.preventDefault(); location.href = 'account.html'; });
+  })();
+</script>
+</body>
+</html>
